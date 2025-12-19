@@ -1,0 +1,16 @@
+{% include 'header.html' %}
+{% load static %}
+<html>
+<head>
+    <title>Submit Feedback</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/create.css' %}">
+</head>
+<body>
+    <h1>Submit Feedback</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

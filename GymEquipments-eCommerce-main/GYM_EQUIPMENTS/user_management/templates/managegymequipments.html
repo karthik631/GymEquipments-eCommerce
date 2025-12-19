@@ -1,0 +1,25 @@
+<html>
+<head>
+    <title>Manage Gym Equipments</title>
+</head>
+<body>
+    <h1>Manage Gym Equipments</h1>
+    <a href="/createcategory">Create New Category</a>
+    <table border="1" style="width:100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for category in categories %}
+            <tr>
+                <td>{{ category.name }}</td>
+                <td><img src="{{ category.image.url }}" alt="{{ category.name }}" width="100"></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

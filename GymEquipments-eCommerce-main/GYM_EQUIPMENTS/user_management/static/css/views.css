@@ -1,0 +1,67 @@
+/* ...existing code... */
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+a {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    background: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+a:hover {
+    background: #0056b3;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    background: #f0f0f0;
+    color: #555;
+}
+
+/* Make images look nice and responsive */
+img {
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    max-width: 100%;
+    height: auto;
+}
+
+/* Thumbnail sizing for category/product lists */
+.thumb {
+    max-width: 150px;   /* desired thumbnail width */
+    max-height: 150px;  /* desired thumbnail height */
+    width: auto;
+    height: auto;
+    display: block;
+    object-fit: contain; /* use 'cover' if you want cropping instead of letterboxing */
+}
+
+/* Ensure table cells don't stretch images */
+table img { vertical-align: middle; }
+/* ...existing code... */

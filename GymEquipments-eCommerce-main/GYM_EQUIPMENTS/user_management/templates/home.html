@@ -1,0 +1,57 @@
+{% include 'header.html' %}
+{% load static %}
+
+{% if is_admin %}
+<div class="admin-dashboard" style="background: #f8f9fa; padding: 15px; margin-bottom: 20px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h2 style="color: #343a40; margin-bottom: 15px;">Admin Dashboard</h2>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <div style="background: white; padding: 15px; border-radius: 5px; flex: 1; min-width: 200px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h3>Users</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #007bff;">{{ total_users }}</p>
+            <a href="{% url 'manage_users' %}" style="color: #007bff; text-decoration: none;">Manage Users</a>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 5px; flex: 1; min-width: 200px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h3>Products</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #28a745;">{{ total_products }}</p>
+            <a href="{% url 'add_product' %}" style="color: #28a745; text-decoration: none;">Add Product</a>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 5px; flex: 1; min-width: 200px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h3>Orders</h3>
+            <p style="font-size: 24px; font-weight: bold; color: #6f42c1;">{{ total_orders }}</p>
+            <a href="{% url 'view_orders' %}" style="color: #6f42c1; text-decoration: none;">View Orders</a>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 5px; flex: 1; min-width: 200px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h3>Feedback</h3>
+            <a href="{% url 'view_feedback' %}" style="color: #17a2b8; text-decoration: none;">View Feedback</a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="hero">
+    <h1>Gym Equipment Shop</h1>
+    <img src="https://img.freepik.com/premium-photo/strong-sportsman-lifting-heavy-dumbbell-smoke_136403-4515.jpg" 
+     alt="Gym Banner" 
+     style="width:500px; height:auto; border-radius: 10px; margin: 20px 0;">
+    <p>Shop the best gym equipment for your home or fitness center.</p>
+    <a href="/register">Shop Now</a>
+</div>
+
+<div class="products-section">
+    <div class="products-title">Featured Products</div>
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.description|default:"High quality gym equipment." }}</p>
+            <div class="price">₹{{ product.price }}</div>
+            <div class="buttons">
+                <a href="{% url 'product_detail' product.id %}" class="view-btn">View</a>
+                <a href="{% url 'add_to_cart' product.id %}" class="cart-btn">Add to Cart</a>
+                <a href="{% url 'buy_now' product.id %}" class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

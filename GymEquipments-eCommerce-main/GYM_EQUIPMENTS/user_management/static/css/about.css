@@ -1,0 +1,33 @@
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 30px 30px;
+        }
+        h1 {
+            color: #9a0808;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        p {
+            color: #333;
+            line-height: 1.7;
+            font-size: 1.1em;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 24px;
+        }
+        .back-link a {
+            color: #9a0808;
+            text-decoration: underline;
+        }

@@ -1,0 +1,40 @@
+{% include 'header.html' %}
+{% load static %}
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <div class="product-detail-container" style="max-width: 1000px; margin: 40px auto;">
+        <div class="product-grid">
+            <div class="image-wrap">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            </div>
+            <div class="product-meta">
+                <h1>{{ product.name }}</h1>
+                <p class="desc">{{ product.description|default:"High quality gym equipment." }}</p>
+                <div class="product-price">₹{{ product.price }}</div>
+
+                <div class="stock-and-qty">
+                    {% if product.stock > 0 %}
+                        <span class="stock-badge instock">In stock: {{ product.stock }}</span>
+                    {% else %}
+                        <span class="stock-badge out">Out of Stock</span>
+                    {% endif %}
+                </div>
+
+                <div class="qty-wrapper">
+                    <form method="post" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <label for="quantity">Quantity</label>
+                        <input type="number" name="quantity" id="quantity" min="1" max="{{ product.stock }}" value="1" {% if product.stock == 0 %}disabled{% endif %}>
+                        <button type="submit" class="btn-pro btn-add" {% if product.stock == 0 %}disabled{% endif %}>Add to Cart</button>
+                        <a href="{% url 'buy_now' product.id %}" class="btn-pro btn-buy" style="margin-left:8px; {% if product.stock == 0 %}pointer-events:none; opacity:0.6;{% endif %}">Buy Now</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

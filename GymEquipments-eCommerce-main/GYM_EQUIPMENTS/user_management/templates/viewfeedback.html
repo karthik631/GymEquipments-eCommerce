@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}View Feedback - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3">Customer Feedback</h1>
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="row">
+        {% for f in feedback %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fw-bold">{{ f.user.username }}</span>
+                        {% if f.user.is_superuser %}
+                            <span class="badge bg-danger ms-2">Admin</span>
+                        {% elif f.user.is_staff %}
+                            <span class="badge bg-primary ms-2">Staff</span>
+                        {% endif %}
+                    </div>
+                    <small class="text-muted">{{ f.created_at|date:"F j, Y H:i" }}</small>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ f.message|linebreaksbr }}</p>
+                    
+                    {% if f.response %}
+                    <div class="alert alert-info mt-3 mb-0">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong>Admin Response</strong>
+                            <small class="text-muted">{{ f.updated_at|timesince }} ago</small>
+                        </div>
+                        {{ f.response|linebreaksbr }}
+                    </div>
+                    {% else %}
+                    <form method="post" action="{% url 'respond_feedback' f.id %}" class="mt-3">
+                        {% csrf_token %}
+                        <div class="mb-2">
+                            <textarea name="response" class="form-control" rows="3" 
+                                    placeholder="Type your response here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">Send Response</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-comment-slash fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No feedback has been submitted yet.</h5>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Initialize any additional JavaScript here
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+</script>
+{% endblock %}

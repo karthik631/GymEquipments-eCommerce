@@ -1,0 +1,42 @@
+{% load static %}
+<html>
+<head>
+    <title>Gym Equipment Shop</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    {% if user.is_authenticated %}
+        {% if user.is_staff or user.is_superuser %}
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'manage_users' %}">Manage Users</a></li>
+                <li><a href="{% url 'view_orders' %}">View Orders</a></li>
+                <li><a href="{% url 'view_feedback' %}">View Feedback</a></li>
+                <li><a href="{% url 'create_category' %}">Add Category</a></li>
+                <li><a href="{% url 'view_category' %}">View Categories</a></li>
+                <li><a href="/logout">Logout ({{ user.username }})</a></li>
+            </ul>
+        </nav>
+        {% else %}
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'cart' %}">My Cart</a></li>
+                <li><a href="{% url 'submit_feedback' %}">Give Feedback</a></li>
+                <li><a href="/logout">Logout ({{ user.username }})</a></li>
+            </ul>
+        </nav>
+        {% endif %}
+    {% else %}
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/register">Register</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+    </nav>
+    {% endif %}
+</body>
+</html>

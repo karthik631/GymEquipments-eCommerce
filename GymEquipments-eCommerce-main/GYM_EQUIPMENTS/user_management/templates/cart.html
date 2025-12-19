@@ -1,0 +1,25 @@
+{% include 'header.html' %}
+<h2 style="text-align:center;">🛒 Your Cart</h2>
+
+{% if items %}
+<table style="width:80%;margin:auto;border-collapse:collapse;">
+    <tr style="background:#ff5252;color:white;">
+        <th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th>Remove</th>
+    </tr>
+    {% for item in items %}
+    <tr style="text-align:center;">
+        <td>{{ item.product.name }}</td>
+        <td>₹{{ item.product.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.product.price|floatformat:2 }}</td>
+        <td><a href="{% url 'remove_cart_item' item.id %}" style="color:red;text-decoration:none;">✖</a></td>
+    </tr>
+    {% endfor %}
+</table>
+<h3 style="text-align:center;margin-top:20px;">Total: ₹{{ total }}</h3>
+<div style="text-align:center;margin:20px;">
+    <a href="{% url 'checkout_cart' %}" style="background:#28a745;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;">Proceed to Checkout</a>
+</div>
+{% else %}
+<p style="text-align:center;">Your cart is empty.</p>
+{% endif %}
